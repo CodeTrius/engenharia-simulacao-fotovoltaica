@@ -303,8 +303,11 @@ def mensal(r: pd.DataFrame) -> pd.DataFrame:
         "T célula méd. (°C)": r.loc[r["poa_global"] > 50, "temp_cel"]
             .resample("MS").mean(),
     })
-    m.index = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
-               "Jul", "Ago", "Set", "Out", "Nov", "Dez"][:len(m)]
+    nomes = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+             "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
+    multi_ano = m.index.year.nunique() > 1
+    m.index = [f"{nomes[t.month - 1]}/{t.year}" if multi_ano else nomes[t.month - 1]
+               for t in m.index]
     return m.round(1)
 
 
